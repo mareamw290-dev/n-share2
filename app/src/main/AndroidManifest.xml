@@ -11,7 +11,7 @@
 
     <application
         android:label="N-Share2"
-        android:usesCleartextTraffic="true">
+       android:icon="@mipmap/ic_launcher" android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"
