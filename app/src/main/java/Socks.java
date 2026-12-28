@@ -65,14 +65,13 @@ public class Socks {
             }
         } catch (Exception e) { }
         try { s.close(); } catch (Exception e) { }
-    }private static byte[] readFully(InputStream in, int len) throws Exception {
-byte[] b = new byte[len];
+    }private static void readFully(InputStream in, byte[] b) throws Exception { int len = b.length;
 int off = 0;
 while (off < len) {
 int n = in.read(b, off, len - off);
 if (n == -1) throw new Exception();
 off += n;
 }
-return b;
+
 }
 }
