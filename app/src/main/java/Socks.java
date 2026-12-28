@@ -54,10 +54,16 @@ public class Socks {
             try { client.close(); } catch (Exception x) { }
         }
     }
-    private static void readFully(InputStream in, byte[] a) throws Exception {
-        int off = 0;
-        while (off < a.length) {
-            int r = in.read(a, off, a.length - off);
-            if (r < 0) throw new Exception("eof");
-            off += r;
-       
+        private static void relay(InputStream in, Socket s) {
+        try {
+            OutputStream out = s.getOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                out.flush();
+            }
+        } catch (Exception e) { }
+        try { s.close(); } catch (Exception e) { }
+    }
+}
